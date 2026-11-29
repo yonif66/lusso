@@ -1,0 +1,1202 @@
+# BUILD 4: LUSSO PASTRY – COMPLETE OPERATIONAL MANAGEMENT SYSTEM
+
+Continue developing the existing Lusso Pastry Café Management & Online Ordering System.
+
+This is the fourth and final major development build.
+
+Your task is to complete the operational management modules and integrate them with the existing customer-facing website, backend, database, authentication system, and administrative dashboard.
+
+The modules to implement are:
+
+1. Inventory Management
+2. Recipe Management
+3. Customer Management
+4. Promotion and Discount Management
+5. Reports and Analytics
+6. System Settings
+7. Activity Logs and Audit Trail
+
+IMPORTANT: This is an existing application.
+
+Do not rebuild the application from scratch.
+
+Before making changes:
+- Inspect the complete existing project.
+- Review the database schema and migrations.
+- Review existing backend API endpoints.
+- Review authentication and role-based access control.
+- Review the existing admin dashboard.
+- Review the product and order management modules.
+- Identify existing functionality that can be extended.
+
+Do not create duplicate database tables, API endpoints, or frontend components.
+
+Preserve all working functionality from Builds 1, 2, and 3.
+
+---
+
+# 1. TECHNOLOGY AND ARCHITECTURE
+
+Continue using the established technology stack.
+
+Frontend:
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+
+Backend:
+- Node.js
+- REST API
+- Server-side business logic
+- Input validation
+
+Database and services:
+- Supabase PostgreSQL
+- Supabase Authentication
+- Supabase Storage
+
+Hosting:
+- Netlify for the frontend
+- Render for the backend
+- GitHub for source control
+
+Maintain the existing architecture and coding conventions.
+
+All business-critical calculations and permissions must be enforced on the backend.
+
+Currency: Ethiopian Birr (ETB).
+
+Business timezone: Africa/Addis_Ababa.
+
+---
+
+# 2. INVENTORY MANAGEMENT MODULE
+
+Develop a complete inventory management module for the café.
+
+Inventory management must cover ingredients, stock quantities, stock movements, suppliers, stock adjustments, and low-stock monitoring.
+
+## 2.1 Inventory Dashboard
+
+Create an inventory overview displaying:
+
+- Total ingredients.
+- Total inventory items.
+- Low-stock ingredients.
+- Out-of-stock ingredients.
+- Recent stock transactions.
+- Recent stock additions.
+- Recent stock adjustments.
+- Inventory alerts.
+
+Display clear summary cards and tables.
+
+All figures must come from actual database records.
+
+Do not use invented inventory statistics.
+
+## 2.2 Ingredient Management
+
+Allow authorized staff to:
+
+- Add ingredients.
+- Edit ingredients.
+- View ingredient details.
+- Archive ingredients.
+- Search ingredients.
+- Filter ingredients by category and stock status.
+
+Each ingredient should support:
+
+- Ingredient ID.
+- Ingredient name.
+- Description.
+- Ingredient category.
+- Unit of measurement.
+- Current stock quantity.
+- Minimum stock level.
+- Reorder quantity.
+- Average or recorded purchase cost.
+- Supplier.
+- Storage information.
+- Expiration information where applicable.
+- Active or inactive status.
+- Created date.
+- Updated date.
+
+Support appropriate units such as:
+
+- Kilogram (kg)
+- Gram (g)
+- Liter (L)
+- Milliliter (ml)
+- Piece (pcs)
+- Pack
+- Box
+
+Do not assume all units can be directly combined.
+
+Implement controlled unit conversions for compatible measurements.
+
+For example:
+- 1 kg = 1,000 g.
+- 1 L = 1,000 ml.
+
+Do not automatically convert incompatible units.
+
+## 2.3 Stock Management
+
+Allow authorized inventory staff to record:
+
+- Stock purchases.
+- Stock received.
+- Stock adjustments.
+- Damaged stock.
+- Expired stock.
+- Stock wastage.
+- Stock returns.
+- Corrections.
+
+Every stock movement must create an inventory transaction record.
+
+Each transaction should record:
+
+- Transaction ID.
+- Ingredient.
+- Transaction type.
+- Quantity.
+- Unit.
+- Previous stock.
+- New stock.
+- Reference number where applicable.
+- Staff member.
+- Transaction date.
+- Notes.
+
+Maintain a stock movement ledger.
+
+Never silently overwrite stock quantities without recording the corresponding transaction.
+
+## 2.4 Suppliers
+
+Create basic supplier management.
+
+Allow authorized users to:
+
+- Add suppliers.
+- Edit supplier information.
+- View supplier details.
+- Archive suppliers.
+- Associate ingredients with suppliers.
+
+Supplier fields:
+
+- Supplier name.
+- Contact person.
+- Phone number.
+- Email.
+- Address.
+- Notes.
+- Active status.
+
+Do not invent supplier information.
+
+## 2.5 Low-Stock Alerts
+
+Implement automatic low-stock alerts.
+
+When ingredient quantity reaches or falls below its configured minimum stock level:
+
+- Display a low-stock notification.
+- Mark the ingredient as low stock.
+- Display the current quantity.
+- Display the minimum stock level.
+- Allow staff to record a replenishment.
+
+When stock reaches zero, show an out-of-stock warning.
+
+Do not allow unauthorized users to modify stock levels.
+
+---
+
+# 3. RECIPE MANAGEMENT MODULE
+
+Create a recipe management module that connects menu products to inventory ingredients.
+
+The objective is to allow the café to understand ingredient requirements and manage stock consumption based on approved recipes.
+
+## 3.1 Recipe Dashboard
+
+Display:
+
+- Total recipes.
+- Products with recipes.
+- Ingredients used in recipes.
+- Recipes requiring review.
+- Recently updated recipes.
+
+## 3.2 Recipe Creation
+
+Allow authorized users to create recipes for existing products.
+
+Each recipe should contain:
+
+- Recipe name.
+- Associated product.
+- Recipe version.
+- Preparation instructions.
+- Ingredient list.
+- Required quantity for each ingredient.
+- Unit of measurement.
+- Preparation yield.
+- Serving or portion size.
+- Estimated preparation time.
+- Notes.
+- Recipe status.
+
+For example, a tiramisu recipe could contain ingredients such as:
+
+- Mascarpone.
+- Coffee.
+- Sugar.
+- Eggs.
+- Cream.
+- Ladyfingers.
+- Cocoa powder.
+
+These are illustrative ingredients only. Do not treat them as the confirmed Lusso Pastry recipes.
+
+The business must provide the actual recipe quantities.
+
+## 3.3 Recipe Editing and Versioning
+
+Allow authorized users to:
+
+- Create recipes.
+- Edit recipes.
+- View previous versions.
+- Duplicate recipes.
+- Archive recipes.
+- Activate an approved recipe version.
+
+Do not silently overwrite historical recipe versions.
+
+Maintain a record of:
+- Version number.
+- Created by.
+- Created date.
+- Changes made.
+- Approval status.
+
+Historical order and inventory records must remain consistent even when recipes change.
+
+## 3.4 Recipe Cost Calculation
+
+Implement ingredient-based recipe costing.
+
+Calculate:
+
+- Ingredient quantity.
+- Ingredient unit cost.
+- Total ingredient cost.
+- Recipe yield.
+- Estimated cost per serving.
+
+Use actual ingredient purchase costs where available.
+
+If an ingredient has no recorded purchase cost, mark the recipe cost as incomplete.
+
+Do not invent ingredient costs.
+
+Clearly distinguish ingredient cost from total product profitability.
+
+Do not automatically calculate profit using incomplete cost data.
+
+## 3.5 Inventory Consumption Integration
+
+Prepare recipe-based inventory deduction.
+
+The system must support controlled stock consumption when products are prepared or orders reach the business-approved fulfillment stage.
+
+IMPORTANT:
+
+The exact stock deduction event has not yet been confirmed by the business.
+
+Therefore:
+- Make the deduction event configurable.
+- Do not assume that stock should be deducted when an order is first submitted.
+- Do not deduct stock twice.
+- Use idempotent inventory transactions.
+- Record the related order and product reference.
+- Preserve the transaction history.
+- Support controlled reversal or correction when an authorized order cancellation or adjustment requires it.
+
+If the business has not configured the deduction event, clearly indicate that automatic recipe-based consumption is not active.
+
+Do not silently choose a stock deduction policy.
+
+---
+
+# 4. CUSTOMER MANAGEMENT MODULE
+
+Complete the existing customer management module.
+
+The system must support both registered customers and guest customers.
+
+## 4.1 Customer Dashboard
+
+Display:
+
+- Total customers.
+- Registered customers.
+- Guest customers.
+- New customers.
+- Returning customers.
+- Total orders.
+- Recent customer activity.
+
+Use real database information.
+
+## 4.2 Customer Profiles
+
+Each customer profile should support:
+
+- Customer ID.
+- Full name.
+- Phone number.
+- Email address.
+- Customer type.
+- Registration date.
+- Contact preferences where collected.
+- Addresses where applicable.
+- Notes.
+- Account status.
+
+Do not require account registration for customers who use guest checkout.
+
+## 4.3 Customer Order History
+
+When viewing a customer, display:
+
+- Previous orders.
+- Order numbers.
+- Order dates.
+- Ordered products.
+- Order totals.
+- Payment statuses.
+- Order statuses.
+
+Allow authorized staff to open individual order details.
+
+## 4.4 Customer Search and Filtering
+
+Support search by:
+
+- Customer name.
+- Phone number.
+- Email.
+- Customer ID.
+
+Support filters for:
+
+- Registered customers.
+- Guest customers.
+- New customers.
+- Returning customers.
+
+## 4.5 Customer Data Integrity
+
+Prevent duplicate customer records where possible.
+
+If a guest later registers, provide a controlled way to associate records when identity can be reliably verified.
+
+Do not automatically merge customers solely because names are similar.
+
+Protect customer information through backend permissions.
+
+---
+
+# 5. PROMOTION AND DISCOUNT MANAGEMENT
+
+Build a complete promotion management module.
+
+The purpose is to allow authorized administrators to create, schedule, manage, and monitor promotional offers.
+
+## 5.1 Promotion Dashboard
+
+Display:
+
+- Total promotions.
+- Active promotions.
+- Scheduled promotions.
+- Expired promotions.
+- Promotion usage.
+- Discount totals.
+
+All information must come from actual records.
+
+## 5.2 Create Promotions
+
+Allow authorized users to create promotions with:
+
+- Promotion name.
+- Promotion description.
+- Promotion code.
+- Promotion type.
+- Discount value.
+- Start date.
+- End date.
+- Applicable products.
+- Applicable categories.
+- Minimum order amount.
+- Maximum discount amount where applicable.
+- Usage limit.
+- Usage limit per customer.
+- Active or inactive status.
+
+Support these promotion types:
+
+1. Percentage discount.
+2. Fixed amount discount.
+3. Product-specific discount.
+4. Category-specific discount.
+5. Promotional code.
+
+## 5.3 Promotion Validation
+
+Validate promotions on the backend.
+
+Check:
+
+- Promotion validity.
+- Start date.
+- Expiration date.
+- Minimum order amount.
+- Applicable products.
+- Applicable categories.
+- Usage limits.
+- Customer eligibility.
+- Maximum discount amount.
+
+Never trust a discount amount submitted by the frontend.
+
+Calculate discounts on the backend.
+
+## 5.4 Promotion Application
+
+Integrate promotions into the existing cart and checkout process.
+
+Customers should be able to enter a promotion code where applicable.
+
+Display:
+
+- Original subtotal.
+- Discount applied.
+- Additional approved charges.
+- Final order total.
+
+Do not change existing checkout behavior unnecessarily.
+
+Store a snapshot of the promotion applied to each order so historical orders remain accurate if the promotion is later edited or deleted.
+
+## 5.5 Promotion Reporting
+
+Provide:
+
+- Promotion usage count.
+- Total discounts applied.
+- Orders using promotions.
+- Promotion performance.
+
+Do not invent promotion performance statistics.
+
+---
+
+# 6. REPORTS AND ANALYTICS MODULE
+
+Complete the reporting module.
+
+Create a centralized reporting area with filters and clear visualizations.
+
+All reports must use real database data.
+
+Use ETB for monetary values and Africa/Addis_Ababa for business reporting dates.
+
+## 6.1 Sales Reports
+
+Provide:
+
+- Daily sales.
+- Weekly sales.
+- Monthly sales.
+- Custom date-range sales.
+- Sales trends.
+
+Distinguish clearly between:
+- Order value.
+- Recorded payments.
+- Verified payments.
+- Refunded amounts where supported.
+
+Do not treat every submitted order as collected revenue.
+
+## 6.2 Order Reports
+
+Provide:
+
+- Total orders.
+- Orders by status.
+- Orders by date.
+- Completed orders.
+- Cancelled orders.
+- Pending orders.
+- Orders by fulfillment type.
+
+## 6.3 Product Reports
+
+Provide:
+
+- Best-selling products.
+- Product sales quantities.
+- Product sales values.
+- Category performance.
+- Product popularity.
+
+Use historical order item snapshots rather than current product names and prices when calculating historical sales.
+
+## 6.4 Inventory Reports
+
+Provide:
+
+- Current stock levels.
+- Low-stock ingredients.
+- Out-of-stock ingredients.
+- Stock additions.
+- Stock adjustments.
+- Damaged and expired stock.
+- Inventory movement history.
+- Ingredient purchase costs where recorded.
+
+## 6.5 Recipe Cost Reports
+
+Provide:
+
+- Recipe ingredient costs.
+- Estimated cost per serving.
+- Recipe cost comparisons.
+- Recipes with incomplete cost information.
+
+Clearly indicate when data is missing.
+
+## 6.6 Customer Reports
+
+Provide:
+
+- Total customers.
+- New customers.
+- Returning customers.
+- Customer order frequency.
+- Customer purchase history.
+
+Avoid exposing private customer details in reports to users without appropriate permission.
+
+## 6.7 Promotion Reports
+
+Provide:
+
+- Promotion usage.
+- Discounts applied.
+- Orders using promotions.
+- Promotion performance.
+
+## 6.8 Exporting Reports
+
+Allow authorized users to export appropriate reports as CSV files.
+
+Ensure exports respect the selected filters and date ranges.
+
+Do not expose data beyond the user's permissions.
+
+---
+
+# 7. SYSTEM SETTINGS MODULE
+
+Complete the system settings area.
+
+Create organized settings sections.
+
+## 7.1 Business Information
+
+Allow authorized users to manage:
+
+- Business name.
+- Business phone numbers.
+- Business email.
+- Business address.
+- Branch information.
+- Business description.
+
+Use the existing official contact numbers:
+
+- 0911153845
+- 0920654828
+
+Do not invent additional contact details.
+
+## 7.2 Regional Settings
+
+Configure:
+
+- Currency: ETB.
+- Timezone: Africa/Addis_Ababa.
+- Date format.
+- Time format.
+- Number formatting.
+
+Ensure monetary calculations use appropriate numeric precision and never rely on formatted display strings.
+
+## 7.3 Order Settings
+
+Prepare configurable options for:
+
+- Order acceptance.
+- Order preparation workflow.
+- Fulfillment options.
+- Order notifications.
+- Order tracking.
+
+Do not invent delivery fees, fulfillment rules, or cancellation policies.
+
+Any unapproved business rules must remain clearly marked as awaiting configuration.
+
+## 7.4 Inventory Settings
+
+Allow authorized users to configure:
+
+- Default stock units.
+- Low-stock thresholds.
+- Inventory notifications.
+- Recipe-based stock deduction settings.
+- Approved stock deduction event.
+
+Do not enable automatic stock deduction until its trigger has been configured and approved.
+
+## 7.5 Promotion Settings
+
+Allow configuration of:
+
+- Promotion activation.
+- Promotion usage rules.
+- Discount limits.
+- Promotion eligibility rules.
+
+## 7.6 Notification Settings
+
+Prepare notification preferences for:
+
+- New orders.
+- Payment verification.
+- Low stock.
+- Out-of-stock ingredients.
+- Promotion expiration.
+- Important administrative activity.
+
+Do not claim SMS or email delivery is active unless the relevant integration has actually been implemented and configured.
+
+## 7.7 Settings Security
+
+Only authorized roles may modify sensitive settings.
+
+Record important settings changes in the activity log.
+
+---
+
+# 8. ACTIVITY LOGS AND AUDIT TRAIL
+
+Complete the system activity log module.
+
+The purpose is to provide a reliable record of important administrative operations.
+
+## 8.1 Activity Dashboard
+
+Display:
+
+- Total recorded activities.
+- Recent activities.
+- Activities by user.
+- Activities by module.
+- Important system changes.
+
+## 8.2 Recordable Activities
+
+Record actions including:
+
+Product management:
+- Product created.
+- Product updated.
+- Product archived.
+
+Order management:
+- Order status changed.
+- Order cancelled.
+- Order updated.
+
+Payment management:
+- Payment recorded.
+- Payment verified.
+- Payment rejected.
+
+Inventory:
+- Stock received.
+- Stock adjusted.
+- Stock written off.
+- Ingredient created or updated.
+
+Recipe management:
+- Recipe created.
+- Recipe updated.
+- Recipe approved.
+- Recipe archived.
+
+Customer management:
+- Customer information updated.
+- Customer records associated.
+
+Promotions:
+- Promotion created.
+- Promotion modified.
+- Promotion activated.
+- Promotion deactivated.
+
+Settings:
+- Business settings changed.
+- Permissions modified.
+- System configuration changed.
+
+Staff management:
+- Staff account created.
+- Role assigned.
+- Permission changed.
+- Account deactivated.
+
+## 8.3 Activity Log Fields
+
+Each activity record should contain:
+
+- Activity ID.
+- User ID.
+- User name or recorded user snapshot.
+- Action.
+- Module.
+- Affected record ID.
+- Timestamp.
+- Relevant details.
+- Previous value where appropriate.
+- New value where appropriate.
+
+Avoid storing passwords, access tokens, or other secrets in logs.
+
+## 8.4 Activity Log Interface
+
+Provide:
+
+- Search.
+- Date filtering.
+- User filtering.
+- Module filtering.
+- Action filtering.
+- Pagination.
+- Activity detail view.
+
+## 8.5 Audit Security
+
+Activity logs must be protected.
+
+- Ordinary staff must not modify or delete audit records.
+- Use backend-controlled logging.
+- Protect logs using appropriate database policies.
+- Record sensitive administrative actions reliably.
+- Restrict access to authorized roles.
+
+---
+
+# 9. ADMIN DASHBOARD INTEGRATION
+
+Integrate all new modules into the existing administrative dashboard.
+
+Update the sidebar with:
+
+- Dashboard
+- Orders
+- Products
+- Categories
+- Inventory
+- Recipes
+- Customers
+- Payments
+- Promotions
+- Reports
+- Staff & Permissions
+- Notifications
+- Content Management
+- Activity Logs
+- Settings
+
+Use the existing navigation style.
+
+Ensure that the new modules have consistent layouts, page titles, tables, forms, filters, and action controls.
+
+Do not create duplicate navigation entries.
+
+---
+
+# 10. ROLE-BASED ACCESS CONTROL
+
+Apply the existing user roles and permissions.
+
+Owner / Super Admin:
+- Full access to all modules.
+- Manage staff and permissions.
+- Manage system settings.
+- Access all reports.
+- Access activity logs.
+
+Manager:
+- Manage permitted operational modules.
+- Manage inventory and recipes.
+- Manage customers and promotions.
+- Access permitted reports.
+- View activity logs.
+
+Cashier:
+- Access permitted customer information.
+- View order information.
+- Record payments.
+- Apply approved promotions.
+- No unrestricted inventory or settings access.
+
+Kitchen / Preparation Staff:
+- View permitted preparation information.
+- View approved recipes where authorized.
+- Update permitted preparation-related records.
+- No access to sensitive financial reports.
+
+Inventory Staff:
+- Manage ingredients.
+- Record stock transactions.
+- Manage suppliers.
+- Access inventory reports.
+- Access recipe information where authorized.
+
+Customer:
+- Access their own permitted account and order information only.
+
+IMPORTANT:
+These permissions are examples of intended responsibilities. Implement the final permission matrix through the existing role-based access control system.
+
+Enforce permissions on the backend.
+
+Do not rely only on hiding frontend buttons.
+
+---
+
+# 11. DATABASE AND API INTEGRATION
+
+Review the existing database before adding new tables.
+
+Extend the existing schema where necessary.
+
+Potential database entities include:
+
+Inventory:
+- ingredients
+- ingredient_categories
+- suppliers
+- inventory_transactions
+- inventory_settings
+
+Recipes:
+- recipes
+- recipe_versions
+- recipe_ingredients
+
+Promotions:
+- promotions
+- promotion_products
+- promotion_categories
+- promotion_usage
+
+System:
+- system_settings
+- activity_logs
+
+Customers:
+- Extend existing customer records only where necessary.
+
+Do not duplicate existing customers, products, orders, profiles, roles, or other established records.
+
+Create appropriate:
+- Primary keys.
+- Foreign keys.
+- Indexes.
+- Constraints.
+- Validation rules.
+- Database migrations.
+- Row Level Security policies.
+
+Create REST API endpoints following the existing backend conventions.
+
+Validate requests on the server.
+
+Use database transactions for operations that modify multiple related records.
+
+---
+
+# 12. USER EXPERIENCE AND DESIGN
+
+Maintain the existing Lusso Pastry administrative dashboard design.
+
+Use the approved palette:
+
+- Warm Ivory: #FBF6F0
+- Accent Red: #D72F2E
+- Muted Gold: #C6A170
+- Espresso: #30231F
+- White: #FFFFFF
+
+Typography:
+- Navigation: Oswald ExtraLight 200.
+- Headings: Oswald Regular 400.
+- Body text: Plus Jakarta Sans 200 or 300.
+
+Ensure:
+- Responsive layouts.
+- Mobile-friendly tables.
+- Clear forms.
+- Loading states.
+- Empty states.
+- Error handling.
+- Success notifications.
+- Confirmation dialogs.
+- Form validation.
+- Search and filters.
+- Pagination.
+
+Do not sacrifice readability to preserve decorative styling.
+
+---
+
+# 13. TESTING AND VALIDATION
+
+Test all Build 4 modules individually and together with the existing system.
+
+## Inventory tests
+- Create ingredients.
+- Update ingredient details.
+- Receive stock.
+- Adjust stock.
+- Record wastage.
+- Trigger low-stock alerts.
+- Check unit conversions.
+- Verify transaction history.
+- Verify permission restrictions.
+
+## Recipe tests
+- Create recipes.
+- Add ingredients.
+- Edit recipes.
+- Create new recipe versions.
+- Calculate recipe costs.
+- Handle missing ingredient costs.
+- Verify stock consumption behavior.
+- Verify duplicate deduction prevention.
+
+## Customer tests
+- Create registered customers.
+- Process guest orders.
+- View customer order history.
+- Search customers.
+- Verify controlled record association.
+- Verify customer data permissions.
+
+## Promotion tests
+- Create promotions.
+- Validate promotion codes.
+- Apply percentage discounts.
+- Apply fixed discounts.
+- Check start and expiration dates.
+- Check usage limits.
+- Prevent invalid discounts.
+- Verify historical order totals remain unchanged.
+
+## Reports tests
+- Verify sales reports.
+- Verify payment reports.
+- Verify order reports.
+- Verify inventory reports.
+- Verify product reports.
+- Verify customer reports.
+- Verify promotion reports.
+- Test CSV exports.
+
+## Settings tests
+- Update business information.
+- Verify currency settings.
+- Verify timezone handling.
+- Verify permission restrictions.
+- Verify configuration persistence.
+
+## Activity log tests
+- Record administrative actions.
+- Verify user attribution.
+- Verify timestamps.
+- Verify previous and new values where appropriate.
+- Verify unauthorized modification is prevented.
+
+---
+
+# 14. FULL SYSTEM INTEGRATION TESTING
+
+After implementing all modules, test the complete application workflow.
+
+Scenario 1: Product and inventory
+- An administrator creates an ingredient.
+- Inventory staff records stock received.
+- A manager creates a recipe.
+- The recipe is associated with an existing menu product.
+- The system calculates the estimated recipe cost when sufficient cost information exists.
+
+Scenario 2: Customer ordering
+- A customer places an order through the customer website.
+- The order appears in the admin dashboard.
+- Authorized staff process the order.
+- Payment information is recorded.
+- The order status is updated.
+- Customer tracking reflects the correct status.
+
+Scenario 3: Promotions
+- An administrator creates a promotion.
+- A customer applies the promotion during checkout.
+- The backend validates it.
+- The correct discount is applied.
+- The promotion usage is recorded.
+- The historical order retains its original discount information.
+
+Scenario 4: Inventory operations
+- Staff records an inventory transaction.
+- The inventory quantity is updated.
+- The stock ledger reflects the transaction.
+- Low-stock alerts appear when applicable.
+
+Scenario 5: Reporting
+- Generate reports using the test transactions.
+- Compare report values against the underlying records.
+- Verify that recorded payments are distinguished from verified payments and order values.
+
+Scenario 6: Activity logging
+- Perform actions using different staff roles.
+- Verify that appropriate activity records are created.
+- Verify that unauthorized staff cannot alter protected logs.
+
+Fix errors before declaring the system complete.
+
+---
+
+# 15. SECURITY AND DATA INTEGRITY
+
+Ensure:
+
+- Server-side authentication.
+- Backend role-based access control.
+- Appropriate Supabase Row Level Security.
+- Server-side input validation.
+- Secure database transactions.
+- Protection against duplicate transactions.
+- Secure customer information.
+- Protected administrative settings.
+- Protected audit logs.
+- No exposed service-role keys.
+- No trusted financial calculations performed solely in the browser.
+- No unverified inventory deductions.
+
+Do not introduce fake data into production records.
+
+Use separate test data for testing.
+
+---
+
+# 16. FINAL DELIVERABLES
+
+At the end of Build 4, provide:
+
+1. Completed Inventory Management Module.
+2. Completed Recipe Management Module.
+3. Completed Customer Management Module.
+4. Completed Promotion Management Module.
+5. Completed Reports and Analytics Module.
+6. Completed System Settings Module.
+7. Completed Activity Logs and Audit Trail.
+8. Updated database schema and migration files.
+9. Updated REST API documentation.
+10. Updated admin dashboard navigation.
+11. Role and permission verification.
+12. Full integration testing results.
+13. List of remaining technical issues.
+14. List of business decisions awaiting approval.
+15. Updated project documentation.
+16. Instructions for running and deploying the complete system.
+
+---
+
+# 17. FINAL PROJECT COMPLETION REVIEW
+
+After finishing the implementation, review the entire Lusso Pastry system from Build 1 through Build 4.
+
+Confirm that the following modules work together:
+
+CUSTOMER-FACING WEBSITE
+- Homepage.
+- Hero carousel.
+- Menu.
+- Product details.
+- Cart.
+- Checkout.
+- Order confirmation.
+- Order tracking.
+- About Us.
+- Contact.
+
+ADMINISTRATIVE SYSTEM
+- Dashboard.
+- Products.
+- Categories.
+- Orders.
+- Payments.
+- Inventory.
+- Recipes.
+- Customers.
+- Promotions.
+- Reports.
+- Staff and permissions.
+- Notifications.
+- Content management.
+- Activity logs.
+- Settings.
+
+Verify that the customer website and admin dashboard share the same backend and database.
+
+Do not leave disconnected demonstration pages or unnecessary mock data in production functionality.
+
+Do not claim a feature is complete unless it has been implemented and tested.
+
+Clearly distinguish:
+- Completed and tested features.
+- Implemented but not fully tested features.
+- Incomplete features.
+- Features awaiting business decisions.
+- External integrations requiring credentials or configuration.
+
+The objective is to deliver a complete, integrated, maintainable Lusso Pastry Café Management & Online Ordering System.
+
+Implement Build 4 directly in the existing project without replacing previous work.

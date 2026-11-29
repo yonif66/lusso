@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #FBF6F0;
+  --color-ivory-deep: #F3EAE0;
+  --color-crimson: #D72F2E;
+  --color-crimson-hover: #B82423;
+  --color-gold: #C6A170;
+  --color-gold-muted: #7A5C32;
+  --color-espresso: #30231F;
+  --color-espresso-soft: #5A4A44;
+  --color-white: #FFFFFF;
+
+  --color-background: #FFFFFF;
+  --color-foreground: #30231F;
+  --color-card: #FFFFFF;
+  --color-card-foreground: #30231F;
+  --color-popover: #FFFFFF;
+  --color-popover-foreground: #30231F;
+  --color-primary: #D72F2E;
+  --color-primary-foreground: #FFFFFF;
+  --color-secondary: #FBF6F0;
+  --color-secondary-foreground: #30231F;
+  --color-muted: #F3EAE0;
+  --color-muted-foreground: #5A4A44;
+  --color-accent: #FBF6F0;
+  --color-accent-foreground: #30231F;
+  --color-destructive: #D72F2E;
+  --color-destructive-foreground: #FFFFFF;
+  --color-border: #E5DCD3;
+  --color-input: #DFD3C7;
+  --color-ring: #D72F2E;
+
+  --font-heading: "Oswald", sans-serif;
+  --font-navigation: "Oswald", sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-display: "Oswald", sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+:root {
+  --font-heading: "Oswald", sans-serif;
+  --font-navigation: "Oswald", sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+
+  --lusso-bg-primary: #FBF6F0;
+  --lusso-bg-surface: #FFFFFF;
+  --lusso-bg-subtle: #F3EAE0;
+  --lusso-accent-primary: #D72F2E;
+  --lusso-accent-secondary: #C6A170;
+  --lusso-text-primary: #30231F;
+  --lusso-text-muted: #5A4A44;
+  --lusso-border-hairline: rgba(48, 35, 31, 0.12);
+  --background: #FFFFFF;
+  --foreground: #30231F;
+}
+
+@layer base {
+  html {
+    background-color: var(--lusso-bg-primary);
+    color: var(--lusso-text-primary);
+    font-family: var(--font-body);
+    font-weight: 200;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--lusso-bg-primary);
+    color: var(--lusso-text-primary);
+    font-family: var(--font-body);
+    font-weight: 200;
+    margin: 0;
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    text-wrap: balance;
+  }
+
+  h1 span,
+  h2 span,
+  h3 span {
+    font-family: inherit;
+    font-weight: inherit;
+  }
+
+  p,
+  label,
+  input,
+  textarea,
+  button,
+  small {
+    font-family: var(--font-body);
+  }
+
+  button,
+  [role="button"],
+  a {
+    touch-action: manipulation;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--lusso-accent-primary);
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-heading);
+  font-weight: 400;
+}
+
+.navigation,
+.nav-link,
+.font-nav {
+  font-family: var(--font-navigation);
+  font-weight: 200;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes lussoFadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lussoDrawerSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes lussoModalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.985) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lusso-tap {
+    transition:
+      transform 120ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease,
+      box-shadow 150ms ease;
+  }
+
+  .lusso-tap:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  .lusso-toast-enter {
+    animation: lussoFadeSlideUp 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .lusso-drawer-enter {
+    animation: lussoDrawerSlideIn 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .lusso-modal-enter {
+    animation: lussoModalPop 170ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  aside,
+  header {
+    display: none !important;
+  }
+}

@@ -1,0 +1,970 @@
+# LUSSO PASTRY – PRODUCTION READINESS, SECURITY HARDENING, PRIVACY, SEO & PERFORMANCE IMPLEMENTATION
+
+## 1. PROJECT OBJECTIVE
+
+Perform a comprehensive production-readiness audit and implementation of the existing Lusso Pastry website and Café Management System.
+
+The objective is to make the application secure, privacy-conscious, search-engine friendly, performant, accessible, mobile-responsive, and ready for public deployment.
+
+This is an existing application developed iteratively using Google AI Studio.
+
+**IMPORTANT: Do not rebuild the application. Inspect the existing project, identify weaknesses, and implement improvements directly into the current codebase.**
+
+Preserve:
+- Existing functionality.
+- Existing database and relationships.
+- Existing API integrations.
+- Authentication and authorization.
+- Admin Dashboard.
+- Customer-facing website.
+- Existing business logic.
+- Lusso Pastry branding.
+- Existing design system.
+
+Do not replace working functionality unnecessarily.
+
+Do not claim that a security measure has been implemented unless it has actually been implemented and tested.
+
+---
+
+# PART 1 – PRIVACY AND LEGAL PAGES
+
+## 1. Privacy Policy Page
+
+Create a dedicated Privacy Policy page accessible from the website footer.
+
+The page must clearly explain:
+
+- What customer information is collected.
+- Why information is collected.
+- How customer information is used.
+- How orders and payment information are processed.
+- Whether customer information is shared with service providers.
+- How information is stored and protected.
+- How long information is retained.
+- How customers can request access, correction, or deletion where applicable.
+- How customers can contact Lusso Pastry regarding privacy concerns.
+- How cookies and analytics are used.
+
+Include relevant information about:
+- Customer accounts.
+- Guest checkout.
+- Order history.
+- Contact information.
+- Email subscriptions.
+- Payment transaction references.
+- Website analytics.
+
+IMPORTANT:
+Do not invent Lusso Pastry's legal identity, registered address, privacy contact email, data-processing practices, or retention periods.
+
+Inspect the actual application and identify its data collection and processing practices.
+
+For information that has not been confirmed, create clearly identified editable placeholders in the appropriate administrative settings.
+
+Do not falsely claim compliance with GDPR or any other privacy law.
+
+Design the page professionally and ensure it works on mobile.
+
+## 2. Terms and Conditions Page
+
+Create a dedicated Terms and Conditions page.
+
+Include sections covering:
+
+- Introduction and acceptance of terms.
+- Products and product availability.
+- Prices and currency.
+- Order placement.
+- Order confirmation.
+- Payment methods.
+- Payment verification.
+- Order preparation and collection.
+- Delivery arrangements where supported.
+- Cancellations.
+- Refunds.
+- Promotions and discounts.
+- Customer responsibilities.
+- Website availability.
+- Limitation of liability, where legally appropriate.
+- Changes to terms.
+- Contact information.
+
+Use the actual Lusso Pastry business rules.
+
+Do not invent refund policies, delivery guarantees, opening hours, or other unconfirmed conditions.
+
+Make all business-specific terms editable by an authorized administrator.
+
+Include links to the Privacy Policy.
+
+Use professional, readable formatting.
+
+Clearly identify content requiring legal review before publication.
+
+---
+
+# PART 2 – APPLICATION SECURITY
+
+## 3. Keep Secrets Off the Frontend
+
+Perform a complete audit of the project for exposed secrets.
+
+Check:
+- API keys.
+- Supabase service-role keys.
+- Database credentials.
+- JWT signing secrets.
+- Private access tokens.
+- SMTP credentials.
+- Payment provider secrets.
+- Third-party API credentials.
+- Private environment variables.
+
+Requirements:
+
+1. Never expose private credentials in frontend JavaScript.
+2. Never place privileged secrets in public environment variables.
+3. Move sensitive operations to secure backend endpoints or server-side functions.
+4. Use environment variables for server-side secrets.
+5. Ensure private credentials are not included in GitHub commits.
+6. Provide an appropriate `.env.example` file containing variable names and placeholder values only.
+7. Add sensitive environment files to `.gitignore`.
+8. Check build output and browser network requests for exposed credentials.
+9. Rotate any real secrets discovered to have been exposed.
+10. Never print secret values in logs or implementation summaries.
+
+For Supabase:
+- Never expose the service-role key in the browser.
+- Use the public/anonymous key only with correctly configured Row Level Security.
+- Enforce database permissions and authorization at the database and backend levels.
+
+Do not assume that hiding a button or page protects its underlying API.
+
+## 4. Authentication and Authorization Hardening
+
+Review the complete authentication system.
+
+Implement or correct:
+
+- Secure login.
+- Secure logout.
+- Session expiration.
+- Session invalidation.
+- Password reset.
+- Appropriate password requirements.
+- Secure password storage using established authentication providers.
+- Protection against brute-force login attempts.
+- Rate limiting on authentication endpoints.
+- Role-based access control.
+- Server-side authorization checks.
+
+Review all existing Lusso Pastry roles.
+
+Ensure:
+- Cashiers cannot access owner-only financial functions.
+- Kitchen staff cannot modify payment records.
+- Inventory staff cannot access unauthorized administrative settings.
+- Managers can only perform actions allowed by their permissions.
+- Owner/Super Admin functions are restricted appropriately.
+
+Verify authorization on every sensitive API endpoint.
+
+## 5. Database Security and Row Level Security
+
+Perform a complete database security audit.
+
+If Supabase is used:
+
+- Review Row Level Security on every relevant table.
+- Enable RLS where required.
+- Inspect SELECT, INSERT, UPDATE, and DELETE policies.
+- Restrict access to customer information.
+- Restrict access to staff records.
+- Restrict access to payments and financial records.
+- Protect orders and guest checkout records.
+- Restrict administrative operations.
+- Prevent users from accessing another customer's private order information.
+- Prevent unauthorized users from modifying prices, discounts, payments, or inventory.
+
+Do not use unrestricted database policies such as allowing everyone to read or modify all records.
+
+Test access using different user roles.
+
+Ensure the frontend cannot bypass backend and database security.
+
+## 6. Input Validation and Application Security
+
+Implement secure validation on both frontend and backend.
+
+Protect against:
+
+- SQL injection.
+- Cross-Site Scripting (XSS).
+- Cross-Site Request Forgery (CSRF), where applicable.
+- Broken access control.
+- Insecure direct object references.
+- Mass assignment vulnerabilities.
+- Path traversal.
+- Unsafe file uploads.
+- Malformed requests.
+- Unauthorized data modification.
+
+Requirements:
+
+- Validate all incoming data on the server.
+- Use parameterized database queries or safe ORM methods.
+- Sanitize untrusted content before displaying it.
+- Escape user-generated content appropriately.
+- Enforce allowed file types and file sizes.
+- Verify file content where appropriate.
+- Restrict uploads to authorized users.
+- Prevent users from changing protected financial fields through manipulated requests.
+
+Never trust frontend validation as the only security layer.
+
+## 7. Security Headers
+
+Configure appropriate HTTP security headers at the hosting or backend level.
+
+Review and implement where compatible:
+
+- Content-Security-Policy (CSP).
+- Strict-Transport-Security (HSTS).
+- X-Content-Type-Options.
+- Referrer-Policy.
+- Frame protection through CSP frame-ancestors.
+- Permissions-Policy.
+
+Avoid unsafe CSP configurations unless a specific technical requirement has been identified and documented.
+
+Test that security headers do not break existing scripts, fonts, images, or application integrations.
+
+## 8. Force HTTPS
+
+Ensure that all public website traffic uses HTTPS.
+
+Requirements:
+
+- Configure valid SSL/TLS certificates on the actual hosting platform.
+- Redirect HTTP requests to HTTPS.
+- Ensure internal links use HTTPS.
+- Avoid mixed-content resources.
+- Secure cookies where applicable.
+- Configure HSTS after confirming HTTPS works correctly across the intended domain.
+
+Check:
+- Main website.
+- Admin Dashboard.
+- API endpoints.
+- Image resources.
+- Authentication callbacks.
+
+Important: If the application is still running only in Google AI Studio, identify the hosting configuration needed for production. Do not claim that production HTTPS has been configured until the deployed domain has been tested.
+
+## 9. Rate Limiting and Spam Protection
+
+Implement appropriate protection for public and sensitive endpoints.
+
+Protect:
+- Login.
+- Password reset.
+- Contact forms.
+- Email subscriptions.
+- Order submission.
+- Guest order lookup.
+- Search endpoints where abuse is possible.
+- Other publicly accessible APIs.
+
+Use:
+- Server-side rate limiting.
+- Input validation.
+- Request size limits.
+- Duplicate submission protection.
+- Appropriate anti-bot measures.
+- CAPTCHA or an equivalent challenge only where justified by abuse risk.
+
+For newsletter subscriptions:
+- Require explicit consent.
+- Prevent duplicate subscriptions.
+- Provide unsubscribe functionality.
+- Validate email addresses.
+- Do not automatically subscribe customers during checkout.
+
+For order submission:
+- Implement idempotency or equivalent duplicate-order protection.
+- Prevent repeated clicks from generating duplicate orders.
+
+---
+
+# PART 3 – COOKIES AND PRIVACY CONTROLS
+
+## 10. Cookie Consent Banner
+
+Implement a professional cookie consent interface.
+
+Provide clear options:
+
+- Accept All.
+- Reject Optional Cookies.
+- Manage Preferences.
+
+Separate cookies and tracking technologies into appropriate categories:
+
+- Strictly Necessary.
+- Analytics.
+- Marketing, if marketing tracking is actually implemented.
+
+Requirements:
+
+- Do not load optional analytics or marketing trackers before the required consent is obtained.
+- Essential functionality must continue working when optional cookies are rejected.
+- Remember the user's consent preference appropriately.
+- Allow users to change their preferences later.
+- Provide a Cookie Policy or cookie information section.
+- Avoid preselected optional consent.
+- Do not use deceptive button placement or wording.
+
+Only implement tracking categories that are actually used by the application.
+
+Apply the consent behavior according to the applicable legal requirements.
+
+---
+
+# PART 4 – WEBSITE SEO
+
+## 11. Meta Titles and Descriptions
+
+Implement appropriate page titles and meta descriptions for all public website pages.
+
+Examples:
+
+Homepage:
+Title: Lusso Pastry | Premium Tiramisu, Cakes & Pastries in Addis Ababa
+
+Description:
+Discover Lusso Pastry in Addis Ababa. Explore our selection of tiramisu, cakes, pastries, and other desserts.
+
+Menu:
+Title: Menu | Lusso Pastry
+
+Description:
+Explore the Lusso Pastry menu, including tiramisu, cakes, pastries, and ice cream.
+
+About:
+Title: About Lusso Pastry
+
+Contact:
+Title: Contact Lusso Pastry
+
+Use unique and descriptive metadata for each public page.
+
+Do not expose private Admin Dashboard pages in search results.
+
+## 12. Social Preview Image
+
+Implement Open Graph and social sharing metadata.
+
+Include:
+
+- og:title.
+- og:description.
+- og:image.
+- og:url.
+- og:type.
+
+Implement Twitter/X-compatible card metadata where appropriate.
+
+Use an official Lusso Pastry branded image.
+
+Use a suitable landscape image, preferably 1200 × 630 pixels.
+
+Ensure the preview image is publicly accessible and loads correctly.
+
+Do not invent or use an unrelated brand image.
+
+## 13. Favicon
+
+Add the official Lusso Pastry favicon.
+
+Use the existing logo or an appropriately prepared logo-derived icon.
+
+Provide suitable favicon formats and sizes where supported.
+
+Ensure it appears correctly in:
+- Browser tabs.
+- Bookmarks.
+- Mobile browser shortcuts where supported.
+
+Preserve the logo's proportions.
+
+## 14. Sitemap and Robots.txt
+
+Create and maintain:
+
+- sitemap.xml.
+- robots.txt.
+
+The sitemap should include public pages such as:
+- Homepage.
+- Menu.
+- About.
+- Contact.
+- Other publicly accessible pages.
+
+Exclude:
+- Admin Dashboard.
+- Login.
+- Private customer pages.
+- Internal APIs.
+- Private order details.
+- Sensitive or non-indexable pages.
+
+Configure robots.txt to discourage search engine indexing of private application routes.
+
+Important: robots.txt is not an access-control mechanism. Private pages must still require authentication and authorization.
+
+Set the correct canonical website domain only after it has been confirmed.
+
+## 15. Image Alt Text
+
+Review all meaningful website images.
+
+Add descriptive alt text.
+
+Examples:
+- "Lusso Classic Tiramisu."
+- "Pistachio Tiramisu with pistachio topping."
+- "Lusso Pastry dessert collection."
+
+Decorative images should use empty alt text where appropriate.
+
+Do not use keyword stuffing.
+
+Ensure product images have meaningful descriptions and that the alt text is maintained when product information is updated.
+
+---
+
+# PART 5 – PERFORMANCE AND OPTIMIZATION
+
+## 16. Compress and Optimize Images
+
+Audit all website images.
+
+Implement:
+
+- WebP or AVIF where supported.
+- Appropriate image compression.
+- Responsive image sizes.
+- Lazy loading for below-the-fold images.
+- Image dimensions to prevent layout shifts.
+- Optimized thumbnails.
+- Appropriate image quality settings.
+
+Do not unnecessarily compress images to the point where dessert photographs look poor.
+
+Prioritize visual quality for:
+- Homepage hero images.
+- Tiramisu photography.
+- Product images.
+- Promotional banners.
+
+Use modern image optimization tools supported by the existing framework.
+
+Avoid loading unnecessarily large images on mobile.
+
+Preload only genuinely critical images, such as the main hero image, when appropriate.
+
+## 17. Page Load Speed and Performance
+
+Perform a performance audit of the public website and Admin Dashboard.
+
+Use Lighthouse or PageSpeed Insights where available.
+
+Review:
+
+- Largest Contentful Paint (LCP).
+- Interaction to Next Paint (INP).
+- Cumulative Layout Shift (CLS).
+- Total page size.
+- JavaScript bundle size.
+- Image loading.
+- Font loading.
+- API response times.
+- Database query performance.
+
+Use the following Core Web Vitals targets as performance goals:
+
+- LCP: 2.5 seconds or less.
+- INP: 200 milliseconds or less.
+- CLS: 0.1 or less.
+
+Optimize:
+- Code splitting.
+- Lazy loading.
+- Unnecessary JavaScript.
+- Repeated API calls.
+- Database queries.
+- Static assets.
+- Font loading.
+- Caching where appropriate.
+
+Do not introduce caching that causes stale order, payment, or inventory information.
+
+Provide actual test results where testing tools are available.
+
+Do not invent performance scores.
+
+---
+
+# PART 6 – ACCESSIBILITY AND RESPONSIVE DESIGN
+
+## 18. Color Contrast
+
+Audit text, buttons, icons, navigation, form labels, and status indicators.
+
+Use WCAG 2.2 AA as the accessibility target where applicable.
+
+Recommended minimum contrast:
+
+- Normal text: 4.5:1.
+- Large text: 3:1.
+- Important UI components and graphical indicators: 3:1 where applicable.
+
+Pay special attention to the Lusso brand palette.
+
+Do not remove the brand identity to achieve contrast.
+
+Adjust foreground/background combinations while preserving the intended visual appearance.
+
+Do not rely on color alone to communicate:
+- Payment status.
+- Order status.
+- Inventory alerts.
+- Errors.
+- Success messages.
+
+Provide text labels or icons as additional indicators.
+
+## 19. Mobile-Friendly Design
+
+Test and optimize the entire public website and Admin Dashboard.
+
+Target screen widths:
+
+- 375px.
+- 390px.
+- 768px.
+- 1024px.
+- 1280px.
+- 1440px.
+
+Ensure:
+
+- Navigation works on mobile.
+- Buttons are touch-friendly.
+- Product images scale correctly.
+- Product grids adapt to screen width.
+- Forms fit mobile screens.
+- Checkout is easy to use.
+- Tables have appropriate responsive behavior.
+- Modals fit within the viewport.
+- No overlapping elements.
+- No unnecessary horizontal page scrolling.
+
+Pay special attention to tablet landscape layouts used by café staff.
+
+---
+
+# PART 7 – ERROR HANDLING AND BROKEN LINKS
+
+## 20. Custom 404 Page
+
+Create a branded 404 Not Found page.
+
+It should include:
+
+- Lusso Pastry branding.
+- A clear "Page Not Found" message.
+- A short helpful explanation.
+- A button returning to the homepage.
+- A link to the menu.
+- Appropriate responsive styling.
+
+Do not expose technical error messages or internal system details.
+
+Ensure the page returns the correct HTTP 404 status where supported by the framework.
+
+Create appropriate error handling for server errors as well.
+
+## 21. Broken Links and Navigation Audit
+
+Scan the application for:
+
+- Broken internal links.
+- Incorrect routes.
+- Missing pages.
+- Invalid image references.
+- Incorrect social media links.
+- Broken footer links.
+- Invalid buttons.
+- Dead navigation items.
+
+Check:
+- Homepage.
+- Menu.
+- About.
+- Contact.
+- Privacy Policy.
+- Terms and Conditions.
+- Footer.
+- Admin navigation.
+- Customer checkout.
+
+Ensure external links use appropriate security attributes when opened in a new tab.
+
+Do not invent new social media accounts or business contact information.
+
+Preserve the confirmed official contact information.
+
+---
+
+# PART 8 – FORMS AND CUSTOMER INTERACTIONS
+
+## 22. Form Validation
+
+Review all forms across the application.
+
+Include:
+- Customer checkout.
+- Contact form.
+- Email signup.
+- Login.
+- Password reset.
+- Admin product forms.
+- Category forms.
+- Inventory forms.
+- Payment forms.
+- Staff management forms.
+
+Implement:
+
+- Required-field validation.
+- Appropriate input formats.
+- Clear error messages.
+- Server-side validation.
+- Duplicate submission prevention.
+- Loading states.
+- Success and failure feedback.
+
+Validate prices, quantities, payment amounts, and other financial values on the backend.
+
+Do not trust values submitted by the frontend.
+
+## 23. Spam Protection
+
+Implement appropriate spam protection for public forms.
+
+Use:
+- Rate limiting.
+- Server-side validation.
+- Honeypot fields where appropriate.
+- Duplicate submission prevention.
+- CAPTCHA only when justified.
+- Abuse monitoring.
+
+Ensure legitimate customers can still use forms easily.
+
+---
+
+# PART 9 – ANALYTICS AND MONITORING
+
+## 24. Set Up Analytics
+
+Implement privacy-conscious website analytics.
+
+First inspect whether an analytics service is already configured.
+
+If not, prepare an integration for an appropriate provider, such as Google Analytics 4, using environment-based configuration.
+
+Track useful public website events, where permitted:
+
+- Page views.
+- Menu views.
+- Product views.
+- Add to Cart.
+- Checkout started.
+- Order confirmation.
+- Contact form submission.
+- Newsletter subscription.
+
+Requirements:
+
+- Respect cookie consent and applicable privacy requirements.
+- Do not send passwords, payment credentials, private customer details, or sensitive order information to analytics.
+- Avoid exposing private Admin Dashboard information.
+- Use environment variables for configuration.
+- Provide a clear way to disable analytics.
+
+Do not fabricate analytics data.
+
+## 25. Error Monitoring and Audit Logging
+
+Implement or prepare appropriate error monitoring.
+
+Capture:
+- Application errors.
+- Failed API requests.
+- Authentication failures.
+- Unexpected server errors.
+- Database connection failures.
+
+Avoid logging:
+- Passwords.
+- Access tokens.
+- Secret keys.
+- Full payment credentials.
+- Unnecessary customer personal information.
+
+Use the existing Activity Logs module for relevant administrative actions.
+
+Ensure sensitive logs are accessible only to authorized users.
+
+---
+
+# PART 10 – ADDITIONAL CRITICAL PRODUCTION SECURITY MEASURES
+
+The following measures are essential for a public-facing café ordering and management application.
+
+## 26. Secure Payment Processing
+
+Review the complete payment workflow.
+
+- Never store customers' banking passwords or authentication credentials.
+- Do not store full card details or CVV values.
+- Store only the transaction information necessary for payment recording and reconciliation.
+- Verify payment status through authorized backend processes.
+- Do not trust screenshots or frontend payment confirmation as proof of payment.
+- Restrict payment verification to authorized roles.
+- Maintain an audit trail for payment changes.
+- Prevent duplicate payment processing.
+- Ensure refunds and reversals are properly linked to original transactions.
+
+Do not claim direct integration with CBE, Awash Bank, or Telebirr unless an authorized integration has actually been implemented.
+
+## 27. Secure File Uploads and Storage
+
+Review product image uploads and other file storage.
+
+Implement:
+- File size limits.
+- Allowed file types.
+- File content validation.
+- Safe filenames.
+- Access permissions.
+- Restricted upload operations.
+- Secure storage policies.
+
+Prevent unauthorized users from uploading or replacing files.
+
+Do not allow executable files to be uploaded as ordinary images.
+
+## 28. Backups and Recovery
+
+Review database backup and recovery arrangements.
+
+Establish:
+- Appropriate automated backups.
+- Database recovery procedures.
+- Backup access restrictions.
+- Backup retention configuration.
+- Recovery testing.
+
+Document what is backed up and how it can be restored.
+
+Do not claim that backups are active until verified on the actual hosting/database platform.
+
+## 29. Dependency and Vulnerability Audit
+
+Inspect project dependencies and installed packages.
+
+- Identify outdated packages.
+- Check known security vulnerabilities.
+- Remove unused dependencies where safe.
+- Update vulnerable packages using compatible versions.
+- Avoid unnecessary dependency additions.
+- Review third-party scripts and integrations.
+
+Run available security and dependency checks.
+
+Do not make upgrades that break the existing application.
+
+## 30. Production and Environment Configuration
+
+Prepare separate configurations for:
+
+- Development.
+- Testing.
+- Production.
+
+Ensure:
+- Production credentials are separate.
+- Debug mode is disabled in production.
+- Sensitive error details are not exposed to customers.
+- Environment variables are configured correctly.
+- Database connection settings are secure.
+- CORS allows only intended origins.
+- Public and private routes are separated.
+- Production builds do not include test credentials or unnecessary demo data.
+
+Ensure the deployment configuration is suitable for the actual hosting platform.
+
+---
+
+# PART 11 – IMPLEMENTATION STRATEGY
+
+Do not attempt to change everything blindly in one pass.
+
+Follow these stages:
+
+### Stage 1: Audit
+
+Inspect the entire application and create a checklist of existing, missing, and incorrectly implemented features.
+
+### Stage 2: Critical Security
+
+Prioritize:
+- Exposed secrets.
+- Authentication.
+- Authorization.
+- Database security.
+- API security.
+- Input validation.
+- Payment security.
+
+### Stage 3: Privacy and Legal
+
+Implement:
+- Privacy Policy.
+- Terms and Conditions.
+- Cookie consent.
+- Privacy controls.
+
+### Stage 4: SEO and Website Quality
+
+Implement:
+- Metadata.
+- Social preview.
+- Favicon.
+- Sitemap.
+- Robots.txt.
+- Alt text.
+- Broken link fixes.
+- Custom error pages.
+
+### Stage 5: Performance and Accessibility
+
+Implement:
+- Image optimization.
+- Page speed improvements.
+- Responsive layouts.
+- Color contrast.
+- Accessibility improvements.
+
+### Stage 6: Monitoring and Production Readiness
+
+Implement:
+- Analytics.
+- Error monitoring.
+- Backup configuration.
+- Dependency checks.
+- Production configuration.
+
+---
+
+# PART 12 – FINAL SECURITY TESTING AND ACCEPTANCE
+
+Perform tests before declaring the application production-ready.
+
+### Security tests
+- Attempt unauthorized access to Admin routes.
+- Test role-based permissions.
+- Test direct API access without authorization.
+- Test access to another customer's order information.
+- Check for exposed secrets in frontend bundles.
+- Test rate limiting.
+- Test input validation.
+- Check database security policies.
+- Check file upload restrictions.
+- Verify HTTPS and security headers on the deployed domain.
+
+### Privacy tests
+- Verify Privacy Policy and Terms pages are accessible.
+- Test cookie acceptance.
+- Test cookie rejection.
+- Test changing consent preferences.
+- Verify optional analytics does not load before required consent.
+- Verify newsletter consent and unsubscribe behavior.
+
+### Website tests
+- Test all public links.
+- Test mobile layouts.
+- Test the custom 404 page.
+- Test forms.
+- Test product image loading.
+- Test social preview metadata.
+
+### Performance tests
+- Run Lighthouse where available.
+- Check Core Web Vitals.
+- Verify image optimization.
+- Check mobile page performance.
+
+### Business workflow tests
+- Place a test order.
+- Verify order creation.
+- Record a test payment.
+- Verify authorized payment processing.
+- Test cancellation and refund workflows.
+- Confirm that inventory and financial records remain consistent.
+
+Use a safe test environment for security and transaction testing. Do not perform destructive tests on genuine production records.
+
+---
+
+# FINAL DELIVERABLE
+
+After implementation, provide a detailed Production Readiness Report with the following sections:
+
+1. Security audit findings.
+2. Exposed secrets discovered and remediation status, without printing secret values.
+3. Authentication and authorization improvements.
+4. Database security and RLS findings.
+5. Privacy Policy and Terms implementation.
+6. Cookie consent implementation.
+7. SEO improvements.
+8. Image optimization results.
+9. Performance test results.
+10. Accessibility findings.
+11. Mobile responsiveness results.
+12. Form validation and spam protection.
+13. Analytics and monitoring configuration.
+14. Backup and recovery status.
+15. Dependency vulnerabilities and remediation.
+16. Hosting and HTTPS configuration status.
+17. Remaining risks and unresolved issues.
+
+For every requirement, classify its status as:
+
+- IMPLEMENTED AND TESTED.
+- IMPLEMENTED BUT NOT VERIFIED.
+- REQUIRES HOSTING CONFIGURATION.
+- REQUIRES BUSINESS INFORMATION.
+- REQUIRES LEGAL REVIEW.
+- NOT IMPLEMENTED.
+
+Do not mark an item complete merely because code has been written.
+
+Distinguish between improvements made inside the codebase and configurations that must be completed on Supabase, Render, Netlify, the domain provider, or other external services.
+
+**FINAL INSTRUCTION: The objective is to make Lusso Pastry genuinely safer and more production-ready, not merely to make it look secure. Verify the implementation, preserve existing functionality, and clearly disclose every remaining limitation.**

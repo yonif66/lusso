@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+
+Disallow: /admin
+Disallow: /admin/
+Disallow: /api/
+Disallow: /account
+Disallow: /cart
+Disallow: /checkout
+Disallow: /order-confirmation
+Disallow: /track-order
+
+# Update the Sitemap host URL when binding your final custom production domain.
+Sitemap: https://lussopastry.netlify.app/sitemap.xml
