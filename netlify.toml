@@ -1,0 +1,31 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# ==============================================================================
+# 1. API Proxy to Render Express Backend (First-Party Session Cookies)
+# ==============================================================================
+# Proxies all /api/* requests from the Netlify origin to the Render backend so
+# HttpOnly `lusso_session` cookies remain first-party on the Netlify domain,
+# preserving Authorization, Cookie, and Origin headers without redirect loops.
+#
+# REQUIRED BEFORE DEPLOYING TO NETLIFY:
+# Replace `YOUR_RENDER_SERVICE.onrender.com` below with your live Render host.
+# Keep VITE_API_BASE_URL=/api on Netlify when using this proxy, and set
+# FRONTEND_ORIGIN=https://<your-site>.netlify.app on Render.
+[[redirects]]
+  from = "/api/*"
+  to = "https://YOUR_RENDER_SERVICE.onrender.com/api/:splat"
+  status = 200
+  force = true
+
+# ==============================================================================
+# 2. SPA Fallback for Client-Side Routing
+# ==============================================================================
+# Serves static files in dist/ (/assets/*, /robots.txt, /sitemap.xml, etc.)
+# first, and falls back to /index.html for React routes (/, /menu, /admin/*).
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+  force = false

@@ -1,4 +1,4 @@
-import { env, IS_SUPABASE_CONFIGURED } from '../config/env.ts';
+import { env } from '../config/env.ts';
 import { getSupabaseAdmin } from '../config/supabase.ts';
 import { getStore } from '../db/index.ts';
 import type {
@@ -91,7 +91,7 @@ async function uploadImageToStorage(params: {
 }): Promise<string> {
   const verified = detectValidatedImageFormat(params.fileBuffer, params.mimeType);
 
-  if (IS_SUPABASE_CONFIGURED) {
+  if (getStore().mode === 'supabase') {
     const admin = getSupabaseAdmin();
     if (!admin) {
       throw new AppError(503, 'STORAGE_UNAVAILABLE', 'Supabase storage is not configured.');

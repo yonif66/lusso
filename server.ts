@@ -3,7 +3,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import cors from 'cors';
 import express, { type Express } from 'express';
-import { env, IS_SUPABASE_CONFIGURED } from './server/config/env.ts';
+import { assertProductionConfig, env } from './server/config/env.ts';
+import { initializeStoreForServer } from './server/db/index.ts';
 import { errorHandler, notFoundHandler } from './server/middleware/errorHandler.ts';
 import {
   enforceHttpsInProduction,
@@ -58,6 +59,8 @@ export function createApiApp(): Express {
 }
 
 async function startServer(): Promise<void> {
+  assertProductionConfig();
+  const activeStore = await initializeStoreForServer();
   const app = createApiApp();
   const httpServer = http.createServer(app);
 
@@ -99,9 +102,7 @@ async function startServer(): Promise<void> {
 
   httpServer.listen(env.port, '0.0.0.0', () => {
     console.log(
-      `[Lusso Pastry Server] Listening on http://0.0.0.0:${env.port} (${env.nodeEnv}, store=${
-        IS_SUPABASE_CONFIGURED ? 'supabase' : 'local_development_store'
-      })`
+      `[Lusso Pastry Server] Listening on http://0.0.0.0:${env.port} (${env.nodeEnv}, store=${activeStore.mode})`
     );
   });
 }

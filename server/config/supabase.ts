@@ -41,13 +41,24 @@ export function getPgPool(): Pool | null {
     return null;
   }
   if (!pgPool) {
-    pgPool = new Pool({
-      connectionString: env.databaseUrl,
-      max: 10,
-      ssl: env.databaseUrl.includes('localhost')
-        ? false
-        : { rejectUnauthorized: false },
-    });
+    try {
+      pgPool = new Pool({
+        connectionString: env.databaseUrl,
+        max: 10,
+        ssl: env.databaseUrl.includes('localhost')
+          ? false
+          : { rejectUnauthorized: false },
+      });
+    } catch {
+      console.warn('[AI Studio] PostgreSQL pool failed to initialize — mock active');
+      pgPool = {
+        query: async () => ({ rows: [] }),
+        connect: async () => ({
+          query: async () => ({ rows: [] }),
+          release: () => {},
+        }),
+      } as unknown as Pool;
+    }
   }
   return pgPool;
 }

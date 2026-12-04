@@ -11,10 +11,23 @@ dist/
 coverage/
 
 # Environment variables and secrets
-.env*
+.env
+.env.local
+.env.*
 !.env.example
+
+# Local development stores, runtime secrets, and databases
 .local-dev-store.json*
 .lusso-jwt-secret
+*.db
+*.sqlite
+*.sqlite3
+
+# Private keys and service credentials
+*.pem
+*.key
+service-account*.json
+credentials*.json
 
 # Deployment
 .vercel/

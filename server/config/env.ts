@@ -133,3 +133,21 @@ export const env: ServerEnv = {
 export const IS_SUPABASE_CONFIGURED = Boolean(
   env.supabaseUrl && env.supabaseServiceRoleKey
 );
+
+export function assertProductionConfig(): void {
+  if (env.nodeEnv !== 'production') {
+    return;
+  }
+
+  if (!IS_SUPABASE_CONFIGURED) {
+    throw new Error(
+      '[Lusso Security] Production startup aborted: SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY must be configured. LocalDevelopmentStore is disabled in production.'
+    );
+  }
+
+  if (env.allowedFrontendOrigins.length === 0) {
+    throw new Error(
+      "[Lusso Security] Production startup aborted: FRONTEND_ORIGIN must be explicitly set to one or more valid http(s) origin(s) in production (wildcard '*' is not permitted)."
+    );
+  }
+}
