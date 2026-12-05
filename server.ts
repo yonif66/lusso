@@ -105,6 +105,21 @@ async function startServer(): Promise<void> {
       `[Lusso Pastry Server] Listening on http://0.0.0.0:${env.port} (${env.nodeEnv}, store=${activeStore.mode})`
     );
   });
+
+  const shutdown = (signal: string) => {
+    console.log(`[Lusso Pastry Server] Received ${signal}, shutting down gracefully...`);
+    httpServer.close(() => {
+      console.log('[Lusso Pastry Server] HTTP server closed.');
+      process.exit(0);
+    });
+    setTimeout(() => {
+      console.error('[Lusso Pastry Server] Forced shutdown after timeout.');
+      process.exit(1);
+    }, 10_000).unref();
+  };
+
+  process.on('SIGTERM', () => shutdown('SIGTERM'));
+  process.on('SIGINT', () => shutdown('SIGINT'));
 }
 
 // Start server only when executed directly (not when imported by test runner)
