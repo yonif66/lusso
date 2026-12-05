@@ -106,9 +106,9 @@ export function ProductCard({ product, showQuickAdd = true }: ProductCardProps) 
                 : `Show close-up image of ${product.name}`
             }
             title={isCloseUpOpen ? 'Show main image' : 'View close-up'}
-            className={`lusso-tap absolute bottom-2.5 left-2.5 z-10 flex h-11 w-11 items-center justify-center border shadow-sm backdrop-blur-[2px] transition-all duration-150 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-espresso md:h-10 md:w-10 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 ${
+            className={`lusso-tap absolute bottom-2.5 left-2.5 z-10 flex h-11 w-11 items-center justify-center border shadow-sm backdrop-blur-[2px] transition-all duration-150 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-espresso md:h-10 md:w-10 md:opacity-0 md:group-hover:opacity-100 ${
               isCloseUpOpen
-                ? 'border-espresso bg-espresso text-ivory [@media(hover:hover)]:opacity-100'
+                ? 'border-espresso bg-espresso text-ivory md:opacity-100'
                 : 'border-espresso/20 bg-ivory/95 text-espresso hover:border-espresso hover:bg-espresso hover:text-ivory'
             }`}
           >
