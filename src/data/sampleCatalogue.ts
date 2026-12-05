@@ -30,7 +30,7 @@ import cheesecakeImg from '../assets/images/prod_cheesecake_1794840671889.jpg';
 import hoverCheesecakeImg from '../assets/images/hover_cheesecake_1794840671107.jpg';
 
 // Pastries (5)
-import plainCroissantImg from '../assets/images/prod_viennoiserie_croissant_1794575020932.jpg';
+const plainCroissantImg = 'https://res.cloudinary.com/u24f984q/image/upload/f_auto,q_auto,w_800/prod_viennoiserie_croissant_1794575020932.jpg';
 import hoverPlainCroissantImg from '../assets/images/hover_plain_croissant_1794840672645.jpg';
 import chocolateCroissantsImg from '../assets/images/prod_chocolate_croissants_1794840673134.jpg';
 import hoverChocolateCroissantsImg from '../assets/images/hover_chocolate_croissants_1794840673598.jpg';
@@ -58,7 +58,7 @@ import regularCookiesImg from '../assets/images/regular_cookies_round_1795008361
 import hoverRegularCookiesImg from '../assets/images/regular_cookies_closeup_1795008361173.jpg';
 import coffeeCookiesImg from '../assets/images/coffee_cookies_round_1795008363319.jpg';
 import hoverCoffeeCookiesImg from '../assets/images/coffee_cookies_closeup_1795008363486.jpg';
-import ladyfingersToGoImg from '../assets/images/prod_ladyfingers_togo_1794840680728.jpg';
+const ladyfingersToGoImg = 'https://res.cloudinary.com/u24f984q/image/upload/f_auto,q_auto,w_800/prod_ladyfingers_togo_1794840680728.jpg';
 import hoverLadyfingersToGoImg from '../assets/images/hover_ladyfingers_togo_1794840681191.jpg';
 
 import storyAtelierImg from '../assets/images/story_patisserie_atelier_1794575023567.jpg';

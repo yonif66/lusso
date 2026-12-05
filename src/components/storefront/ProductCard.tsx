@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Package, PackageCheck } from 'lucide-react';
+import { Package, PackageCheck, X, ZoomIn } from 'lucide-react';
 import { formatProductPrice } from '../../lib/formatters';
 import { useCart } from '../../state/CartContext';
 import type { Product } from '../../types/patisserie';
@@ -14,6 +14,7 @@ interface ProductCardProps {
 export function ProductCard({ product, showQuickAdd = true }: ProductCardProps) {
   const { addToCart } = useCart();
   const [justAdded, setJustAdded] = useState(false);
+  const [isCloseUpOpen, setIsCloseUpOpen] = useState(false);
 
   const startingPrice =
     product.variants.length > 0
@@ -36,9 +37,27 @@ export function ProductCard({ product, showQuickAdd = true }: ProductCardProps) 
     setJustAdded(true);
   };
 
+  const handleToggleCloseUp = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsCloseUpOpen((prev) => !prev);
+  };
+
   return (
     <article className="group flex flex-col">
-      <div className="relative aspect-[3/4] w-full overflow-hidden bg-ivory-deep">
+      <div
+        className="relative aspect-[3/4] w-full overflow-hidden bg-ivory-deep"
+        onPointerEnter={(e) => {
+          if (product.hoverImageUrl && e.pointerType === 'mouse') {
+            setIsCloseUpOpen(true);
+          }
+        }}
+        onPointerLeave={(e) => {
+          if (product.hoverImageUrl && e.pointerType === 'mouse') {
+            setIsCloseUpOpen(false);
+          }
+        }}
+      >
         <AppLink
           to={`/product/${product.slug}`}
           className="block h-full w-full focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-espresso"
@@ -53,7 +72,9 @@ export function ProductCard({ product, showQuickAdd = true }: ProductCardProps) 
               src={product.hoverImageUrl}
               alt=""
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 hidden h-full w-full object-cover object-center opacity-0 transition-opacity duration-300 ease-out md:block md:group-hover:opacity-100"
+              className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-300 ease-out ${
+                isCloseUpOpen ? 'opacity-100' : 'opacity-0'
+              }`}
             />
           )}
         </AppLink>
@@ -72,6 +93,31 @@ export function ProductCard({ product, showQuickAdd = true }: ProductCardProps) 
           >
             Added to Box
           </span>
+        )}
+
+        {product.hoverImageUrl && (
+          <button
+            type="button"
+            onClick={handleToggleCloseUp}
+            aria-pressed={isCloseUpOpen}
+            aria-label={
+              isCloseUpOpen
+                ? `Show main image of ${product.name}`
+                : `Show close-up image of ${product.name}`
+            }
+            title={isCloseUpOpen ? 'Show main image' : 'View close-up'}
+            className={`lusso-tap absolute bottom-2.5 left-2.5 z-10 flex h-11 w-11 items-center justify-center border shadow-sm backdrop-blur-[2px] transition-all duration-150 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-espresso md:h-10 md:w-10 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 ${
+              isCloseUpOpen
+                ? 'border-espresso bg-espresso text-ivory [@media(hover:hover)]:opacity-100'
+                : 'border-espresso/20 bg-ivory/95 text-espresso hover:border-espresso hover:bg-espresso hover:text-ivory'
+            }`}
+          >
+            {isCloseUpOpen ? (
+              <X className="h-4 w-4 stroke-[1.75]" aria-hidden="true" />
+            ) : (
+              <ZoomIn className="h-4 w-4 stroke-[1.5]" aria-hidden="true" />
+            )}
+          </button>
         )}
 
         {showQuickAdd && (
